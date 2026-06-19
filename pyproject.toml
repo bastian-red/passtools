@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passtools"
+version = "0.1.0"
+description = "Password strength verifier and secure generator (entropy, patterns, HIBP breach check)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "bastian-red", email = "bastian.red.dnd@gmail.com" }]
+keywords = ["password", "security", "entropy", "zxcvbn", "hibp"]
+dependencies = [
+    "zxcvbn>=4.5,<5",
+    "Flask>=3.1,<4",
+    "requests>=2.32,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[project.scripts]
+passtools = "passtools.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["passtools*"]
+
+[tool.setuptools.package-data]
+passtools = ["data/*.txt", "web/templates/*.html", "web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

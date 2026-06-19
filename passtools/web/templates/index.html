@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>passtools — password strength & generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="mark">pass<span>tools</span></div>
+      <p class="tagline">Measure password strength &middot; generate strong secrets &middot; check breaches</p>
+    </header>
+
+    <section class="panel" aria-labelledby="check-title">
+      <h2 id="check-title" class="panel__title">Check a password</h2>
+
+      <div class="field">
+        <input
+          type="password"
+          id="pw"
+          class="pw-input"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Type a password to analyse"
+          aria-describedby="meter-label"
+        />
+        <button type="button" id="toggle-pw" class="ghost-btn" aria-label="Show or hide password">show</button>
+      </div>
+
+      <div class="meter" role="img" aria-label="strength meter">
+        <span class="meter__seg"></span>
+        <span class="meter__seg"></span>
+        <span class="meter__seg"></span>
+        <span class="meter__seg"></span>
+        <span class="meter__seg"></span>
+      </div>
+      <div class="meter-row">
+        <span id="meter-label" class="meter-label">Awaiting input</span>
+        <label class="hibp-toggle">
+          <input type="checkbox" id="hibp" /> check breaches (HIBP)
+        </label>
+      </div>
+
+      <dl class="stats" id="stats" hidden>
+        <div><dt>Entropy</dt><dd id="stat-entropy">&ndash;</dd></div>
+        <div><dt>Length</dt><dd id="stat-length">&ndash;</dd></div>
+        <div><dt>Charset</dt><dd id="stat-charset">&ndash;</dd></div>
+        <div><dt>Crack time</dt><dd id="stat-crack">&ndash;</dd></div>
+      </dl>
+
+      <div id="breach" class="breach" hidden></div>
+      <ul id="findings" class="findings" hidden></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="gen-title">
+      <h2 id="gen-title" class="panel__title">Generate a secret</h2>
+
+      <div class="seg-control" role="tablist">
+        <button class="seg active" data-mode="password" role="tab">Password</button>
+        <button class="seg" data-mode="passphrase" role="tab">Passphrase</button>
+      </div>
+
+      <div class="gen-options" id="opts-password">
+        <label class="range">
+          <span>Length: <strong id="len-val">16</strong></span>
+          <input type="range" id="length" min="8" max="64" value="16" />
+        </label>
+        <div class="checks">
+          <label><input type="checkbox" id="opt-upper" checked /> A-Z</label>
+          <label><input type="checkbox" id="opt-lower" checked /> a-z</label>
+          <label><input type="checkbox" id="opt-digits" checked /> 0-9</label>
+          <label><input type="checkbox" id="opt-symbols" checked /> !@#</label>
+          <label><input type="checkbox" id="opt-ambig" /> avoid look-alikes</label>
+        </div>
+      </div>
+
+      <div class="gen-options" id="opts-passphrase" hidden>
+        <label class="range">
+          <span>Words: <strong id="words-val">5</strong></span>
+          <input type="range" id="words" min="3" max="10" value="5" />
+        </label>
+        <div class="checks">
+          <label><input type="checkbox" id="opt-cap" /> Capitalize</label>
+          <label><input type="checkbox" id="opt-num" /> add number</label>
+        </div>
+      </div>
+
+      <button type="button" id="gen-btn" class="primary-btn">Generate</button>
+
+      <ul id="gen-results" class="gen-results" hidden></ul>
+    </section>
+
+    <footer class="foot">
+      Educational project. Passwords are analysed in-memory and never stored.
+      Breach checks use the <a href="https://haveibeenpwned.com/API/v3#PwnedPasswords" rel="noopener" target="_blank">HIBP k-anonymity API</a> (only the first 5 SHA-1 chars are sent).
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
