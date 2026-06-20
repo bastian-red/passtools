@@ -1,4 +1,4 @@
-# passtools
+# PassTools
 
 Password strength verifier and secure generator. It estimates how strong a
 password is (entropy, common patterns, breach exposure) and generates strong
