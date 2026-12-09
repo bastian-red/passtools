@@ -9,7 +9,7 @@ description = "Password strength verifier and secure generator (entropy, pattern
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "bastian-red", email = "bastian.red.dnd@gmail.com" }]
+authors = [{ name = "bastian-red", email = "293472440+bastian-red@users.noreply.github.com" }]
 keywords = ["password", "security", "entropy", "zxcvbn", "hibp"]
 dependencies = [
     "zxcvbn>=4.5,<5",
