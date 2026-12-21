@@ -53,7 +53,7 @@ testable; the CLI and web layer attach the optional HIBP breach count on top.
 
 ## Installation
 
-Requires Python 3.10+.
+Requires Python 3.11+.
 
 ```bash
 python -m venv .venv
