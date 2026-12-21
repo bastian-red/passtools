@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from flask import Flask
+from flask.json.provider import DefaultJSONProvider
 
 from .routes import bp
 
@@ -18,7 +19,8 @@ def create_app(config: dict | None = None) -> Flask:
         MAX_CONTENT_LENGTH=16 * 1024,  # passwords are short; cap request size.
     )
     # Preserve insertion order in JSON responses (Flask 3.x API).
-    app.json.sort_keys = False
+    if isinstance(app.json, DefaultJSONProvider):
+        app.json.sort_keys = False
     if config:
         app.config.update(config)
 

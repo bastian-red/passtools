@@ -137,15 +137,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="password to check (omit to be prompted securely; "
         "passing it inline may leak via shell history)",
     )
-    p_check.add_argument(
-        "--stdin", action="store_true", help="read the password from stdin"
-    )
-    p_check.add_argument(
-        "--no-hibp", action="store_true", help="skip the Have I Been Pwned lookup"
-    )
-    p_check.add_argument(
-        "--json", action="store_true", help="output the result as JSON"
-    )
+    p_check.add_argument("--stdin", action="store_true", help="read the password from stdin")
+    p_check.add_argument("--no-hibp", action="store_true", help="skip the Have I Been Pwned lookup")
+    p_check.add_argument("--json", action="store_true", help="output the result as JSON")
     p_check.set_defaults(func=_run_check)
 
     # generate
@@ -169,7 +163,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_gen.add_argument("--words", type=int, default=5, help="words per passphrase (default 5)")
     p_gen.add_argument("--separator", default="-", help="passphrase word separator (default '-')")
     p_gen.add_argument("--capitalize", action="store_true", help="capitalize passphrase words")
-    p_gen.add_argument("--add-number", action="store_true", help="append a random digit to the passphrase")
+    p_gen.add_argument(
+        "--add-number", action="store_true", help="append a random digit to the passphrase"
+    )
     p_gen.add_argument(
         "--show-strength", action="store_true", help="show a strength estimate for each result"
     )

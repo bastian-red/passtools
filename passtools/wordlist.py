@@ -16,11 +16,7 @@ _WORDLIST_FILE = "eff_wordlist.txt"
 @lru_cache(maxsize=1)
 def load_wordlist() -> tuple[str, ...]:
     """Return the passphrase wordlist as an immutable tuple of words."""
-    text = (
-        resources.files(_DATA_PACKAGE)
-        .joinpath(_WORDLIST_FILE)
-        .read_text(encoding="utf-8")
-    )
+    text = resources.files(_DATA_PACKAGE).joinpath(_WORDLIST_FILE).read_text(encoding="utf-8")
     words = tuple(line.strip() for line in text.splitlines() if line.strip())
     if not words:
         raise RuntimeError("passphrase wordlist is empty")

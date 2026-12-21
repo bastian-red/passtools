@@ -1,5 +1,7 @@
 # PassTools
 
+[![CI](https://github.com/bastian-red/passtools/actions/workflows/ci.yml/badge.svg)](https://github.com/bastian-red/passtools/actions/workflows/ci.yml)
+
 Password strength verifier and secure generator. It estimates how strong a
 password is (entropy, common patterns, breach exposure) and generates strong
 passwords and passphrases. Ships both a command-line tool and a small Flask web
