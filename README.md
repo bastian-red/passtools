@@ -61,6 +61,8 @@ source .venv/bin/activate
 pip install -r requirements-dev.txt -e .
 ```
 
+![passtools rating a leetspeak password as weak and naming the patterns it found, then generating a passphrase and three passwords](assets/cli.svg)
+
 ## CLI usage
 
 ```bash
